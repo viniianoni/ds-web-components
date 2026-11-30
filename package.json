@@ -1,0 +1,66 @@
+{
+  "name": "@viniianoni/ds-web-components",
+  "version": "0.1.0",
+  "description": "Themeable, accessible Web Components (Lit) generated from the Figma Foundations + Atomic Design library.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./base.css": "./dist/styles/base.css",
+    "./custom-elements.json": "./custom-elements.json"
+  },
+  "files": [
+    "dist",
+    "custom-elements.json"
+  ],
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/components/*.js",
+    "./src/index.ts",
+    "./src/components/*.ts",
+    "*.css"
+  ],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "dev": "vite",
+    "build": "npm run tokens && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs && npm run analyze && npm run docs",
+    "build:demo": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "analyze": "cem analyze --litelement --globs \"src/components/**/*.ts\" --outdir .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "docs": "node scripts/gen-docs.mjs"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@playwright/test": "1.63.0",
+    "happy-dom": "^20.0.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

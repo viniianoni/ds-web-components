@@ -1,0 +1,38 @@
+.theme-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  padding: 10px 14px;
+  background: var(--popover);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.theme-panel__grid { display: grid; grid-template-columns: repeat(2, 140px); gap: 10px 12px; padding-top: 10px; }
+.theme-panel__title {
+  cursor: pointer;
+  font: var(--type-overline);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.title-row h1 { letter-spacing: var(--tracking-heading-h1); }
+.muted { color: var(--muted-foreground); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.stack { display: grid; gap: var(--space-stack); }
+.person { display: inline-flex; align-items: center; gap: 10px; font: var(--type-label-sm); }
+.ws { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+.ws div { flex: 1; display: grid; }
+.ws small, .user small { font: var(--type-caption); color: var(--muted-foreground); }
+.user { display: flex; align-items: center; gap: 10px; padding-inline: 8px; }
+.user div { flex: 1; display: grid; font: var(--type-label-sm); }
+/* gallery */
+.gallery { max-width: 1100px; margin: 0 auto; padding: 48px 24px 160px; display: grid; gap: 48px; }
+.gallery section { display: grid; gap: 16px; }
+.gallery h2 { font: var(--type-heading-h3); }
+.specimen { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 24px; background: var(--card); border: 1px dashed var(--border-subtle); border-radius: 12px; }
+.specimen.col { flex-direction: column; align-items: stretch; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; width: 100%; }
+.eyebrow { font: var(--type-overline); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--muted-foreground); }

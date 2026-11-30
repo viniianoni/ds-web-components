@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-brand="neutral" data-shape="default" data-density="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Component gallery · ds-web-components</title>
+    <script type="module" src="./components.ts"></script>
+  </head>
+  <body>
+    <main class="gallery" id="main">
+      <header class="stack">
+        <p class="eyebrow">ds-web-components</p>
+        <h1>Component gallery</h1>
+        <p class="muted">Every component from the Figma library, rendered from tokens. Use the theme levers (bottom right) to switch mode, brand, shape and density. <ds-link href="index.html">Open the Team page example</ds-link>.</p>
+      </header>
+
+      <section aria-labelledby="h-buttons">
+        <h2 id="h-buttons">Button &amp; Icon Button</h2>
+        <div class="specimen">
+          <ds-button>Primary</ds-button>
+          <ds-button variant="secondary">Secondary</ds-button>
+          <ds-button variant="outline">Outline</ds-button>
+          <ds-button variant="ghost">Ghost</ds-button>
+          <ds-button variant="destructive"><ds-icon slot="start" name="trash"></ds-icon>Delete</ds-button>
+          <ds-button disabled>Disabled</ds-button>
+          <ds-button loading>Saving</ds-button>
+        </div>
+        <div class="specimen">
+          <ds-button size="sm">Small</ds-button>
+          <ds-button size="md">Medium</ds-button>
+          <ds-button size="lg">Large<ds-icon slot="end" name="arrow-right" size="20"></ds-icon></ds-button>
+          <ds-icon-button icon="plus" label="Add"></ds-icon-button>
+          <ds-icon-button variant="secondary" icon="sliders" label="Settings"></ds-icon-button>
+          <ds-icon-button variant="outline" icon="download" label="Download"></ds-icon-button>
+          <ds-tooltip content="Notifications"><ds-icon-button variant="ghost" icon="bell" label="Notifications"></ds-icon-button></ds-tooltip>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-text">
+        <h2 id="h-text">Link, Badge, Avatar, Kbd, Code</h2>
+        <div class="specimen">
+          <ds-link href="#">Learn more</ds-link>
+          <ds-link href="https://example.com" target="_blank" external>Docs</ds-link>
+          <ds-link disabled>Disabled</ds-link>
+        </div>
+        <div class="specimen" id="badges"></div>
+        <div class="specimen">
+          <ds-avatar name="Ada Lovelace" size="xs"></ds-avatar>
+          <ds-avatar name="Grace Hopper" size="sm" status="online"></ds-avatar>
+          <ds-avatar name="Alan Turing" size="md"></ds-avatar>
+          <ds-avatar name="Katherine Johnson" size="lg" status="offline"></ds-avatar>
+          <ds-avatar size="md"></ds-avatar>
+          <ds-kbd>Ctrl K</ds-kbd>
+          <span>Run <ds-code>npm install</ds-code> first.</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-forms">
+        <h2 id="h-forms">Form controls</h2>
+        <form class="specimen col" id="demo-form" novalidate>
+          <div class="grid-2">
+            <ds-input label="Email" type="email" icon="mail" placeholder="name@company.com" help-text="We'll only use this for account updates." required name="email"></ds-input>
+            <ds-input label="Password" type="password" placeholder="••••••••" name="password"></ds-input>
+            <ds-input label="Search" type="search" placeholder="Search…" clearable></ds-input>
+            <ds-input label="Seats" type="number" value="24" min="1" max="100"></ds-input>
+            <ds-input label="Website" error="Enter a valid URL." invalid value="acme"></ds-input>
+            <ds-input label="Workspace ID" value="acme-123" readonly></ds-input>
+            <ds-select label="Role" placeholder="Select a role" name="role">
+              <option value="admin">Administrator</option>
+              <option value="member">Member</option>
+            </ds-select>
+            <ds-input label="Disabled" disabled placeholder="Not editable"></ds-input>
+          </div>
+          <ds-textarea label="Bio" counter maxlength="280" placeholder="Write a message…"></ds-textarea>
+          <ds-input-group prefix="https://"><ds-input aria-label="Domain" value="acme"></ds-input></ds-input-group>
+          <ds-input-group><ds-input aria-label="Email" placeholder="name@company.com"></ds-input><ds-button slot="action">Subscribe</ds-button></ds-input-group>
+          <div class="grid-2">
+            <ds-fieldset legend="Notifications" description="Choose what you want to hear about.">
+              <ds-checkbox name="n" value="product" checked>Product updates</ds-checkbox>
+              <ds-checkbox name="n" value="security" checked>Security alerts</ds-checkbox>
+              <ds-checkbox name="n" value="digest">Weekly digest</ds-checkbox>
+              <ds-checkbox id="indet">Indeterminate</ds-checkbox>
+            </ds-fieldset>
+            <ds-radio-group label="Messages" help-text="When should we notify you?" name="msgs" value="dm">
+              <ds-radio value="all">All new messages</ds-radio>
+              <ds-radio value="dm">Direct messages and mentions</ds-radio>
+              <ds-radio value="none">Nothing</ds-radio>
+            </ds-radio-group>
+          </div>
+          <div class="row">
+            <ds-switch checked name="public">Public profile</ds-switch>
+            <ds-switch disabled>Disabled switch</ds-switch>
+          </div>
+          <ds-range label="Volume" value="60" value-text="60 percent"></ds-range>
+          <ds-file-input label="Attachment" accept="image/*"></ds-file-input>
+          <div class="row"><ds-button type="submit">Submit</ds-button><ds-button type="reset" variant="outline">Reset</ds-button><output id="form-out" class="muted"></output></div>
+        </form>
+      </section>
+
+      <section aria-labelledby="h-feedback">
+        <h2 id="h-feedback">Feedback</h2>
+        <div class="specimen col">
+          <ds-alert tone="info" heading="Your trial ends in 3 days" dismissible static>Upgrade to keep access to analytics. <ds-link slot="action" href="#">View plans</ds-link></ds-alert>
+          <ds-alert tone="success" heading="Payment received" static>Thanks! Your invoice is on its way.</ds-alert>
+          <ds-alert tone="warning" heading="Storage almost full" static>You've used 92% of your storage.</ds-alert>
+          <ds-alert tone="danger" heading="Payment failed" static>Update your card to avoid interruptions.</ds-alert>
+          <div class="grid-2">
+            <ds-progress label="Uploading" value="45"></ds-progress>
+            <ds-progress label="Processing"></ds-progress>
+            <ds-meter label="Storage" value="92" low="50" high="80" optimum="0" value-text="9.2 GB of 10 GB"></ds-meter>
+            <ds-meter label="Health" value="88" value-text="88 / 100"></ds-meter>
+          </div>
+          <div class="row"><ds-spinner size="sm"></ds-spinner><ds-spinner></ds-spinner><ds-spinner size="lg"></ds-spinner>
+            <ds-button variant="outline" id="toast-btn">Show toast</ds-button>
+          </div>
+          <div class="row" style="width: 320px"><ds-skeleton shape="circle"></ds-skeleton><div class="stack" style="flex:1;gap:8px"><ds-skeleton></ds-skeleton><ds-skeleton style="width:60%"></ds-skeleton></div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-nav">
+        <h2 id="h-nav">Navigation</h2>
+        <div class="specimen col">
+          <ds-breadcrumb><ds-breadcrumb-item href="#">Home</ds-breadcrumb-item><ds-breadcrumb-item href="#">Settings</ds-breadcrumb-item><ds-breadcrumb-item>Team</ds-breadcrumb-item></ds-breadcrumb>
+          <ds-pagination total-pages="10" page="4"></ds-pagination>
+          <ds-tabs label="Underline tabs">
+            <ds-tab value="overview">Overview</ds-tab><ds-tab value="members">Members</ds-tab><ds-tab value="billing">Billing</ds-tab><ds-tab value="settings" disabled>Settings</ds-tab>
+            <ds-tab-panel value="overview">Overview panel</ds-tab-panel><ds-tab-panel value="members">Members panel</ds-tab-panel><ds-tab-panel value="billing">Billing panel</ds-tab-panel><ds-tab-panel value="settings">Settings panel</ds-tab-panel>
+          </ds-tabs>
+          <ds-tabs appearance="segmented" label="Segmented tabs">
+            <ds-tab value="all">All</ds-tab><ds-tab value="active">Active</ds-tab><ds-tab value="invited">Invited</ds-tab>
+          </ds-tabs>
+          <div style="width: 240px" role="list">
+            <ds-nav-item icon="home" current>Dashboard</ds-nav-item>
+            <ds-nav-item icon="users" count="8" count-label="members">Team</ds-nav-item>
+            <ds-nav-item icon="bar-chart">Analytics</ds-nav-item>
+          </div>
+          <div>
+            <ds-menu label="Actions">
+              <ds-button slot="trigger" variant="outline">Open menu<ds-icon slot="end" name="chevron-down"></ds-icon></ds-button>
+              <ds-menu-label>My account</ds-menu-label>
+              <ds-menu-item icon="user" shortcut="Ctrl P">Profile</ds-menu-item>
+              <ds-menu-item icon="sliders" shortcut="Ctrl ,">Settings</ds-menu-item>
+              <ds-menu-item icon="users">Invite members</ds-menu-item>
+              <ds-menu-item icon="plus" disabled>New team</ds-menu-item>
+              <ds-divider decorative></ds-divider>
+              <ds-menu-item icon="trash" tone="destructive">Delete workspace</ds-menu-item>
+            </ds-menu>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-cards">
+        <h2 id="h-cards">Card &amp; Dialog</h2>
+        <div class="grid-2">
+          <ds-card heading="Create project" description="Deploy your new project in one click.">
+            <ds-input label="Project name" placeholder="my-app"></ds-input>
+            <ds-button slot="footer" variant="outline">Cancel</ds-button>
+            <ds-button slot="footer">Deploy</ds-button>
+          </ds-card>
+          <ds-card appearance="elevated" heading="Elevated card" description="Uses --shadow-sm.">
+            <p class="muted">Cards hold any content in their default slot.</p>
+            <ds-button slot="footer" id="open-dialog">Open dialog</ds-button>
+            <ds-button slot="footer" variant="outline" id="open-drawer">Open drawer</ds-button>
+          </ds-card>
+        </div>
+        <ds-dialog id="dlg" heading="Invite a teammate" description="They'll get an email with a link to join.">
+          <ds-input label="Email" type="email" icon="mail" placeholder="name@company.com"></ds-input>
+          <ds-button slot="footer" variant="outline" data-close>Cancel</ds-button>
+          <ds-button slot="footer" data-close>Send invite</ds-button>
+        </ds-dialog>
+        <ds-dialog id="drawer" variant="drawer" heading="Filters" description="Narrow down the member list.">
+          <ds-select label="Role" placeholder="Any role"><option>Admin</option><option>Member</option></ds-select>
+          <ds-fieldset legend="Status"><ds-checkbox checked>Active</ds-checkbox><ds-checkbox>Invited</ds-checkbox></ds-fieldset>
+          <ds-button slot="footer" variant="outline" data-close>Reset</ds-button>
+          <ds-button slot="footer" data-close>Apply</ds-button>
+        </ds-dialog>
+      </section>
+
+      <section aria-labelledby="h-icons">
+        <h2 id="h-icons">Icons</h2>
+        <div class="specimen" id="icons"></div>
+      </section>
+    </main>
+  </body>
+</html>

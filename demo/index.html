@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-brand="neutral" data-shape="default" data-density="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Team · Acme (ds-web-components demo)</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <ds-app-shell>
+      <ds-sidebar slot="sidebar" label="Main">
+        <div slot="header" class="ws">
+          <ds-logo wordmark="" href="#"></ds-logo>
+        </div>
+        <ds-nav-group label="Workspace">
+          <ds-nav-item href="#" icon="home">Dashboard</ds-nav-item>
+          <ds-nav-item href="#" icon="folder">Projects</ds-nav-item>
+          <ds-nav-item href="#" icon="users" current count="8" count-label="members">Team</ds-nav-item>
+          <ds-nav-item href="#" icon="bar-chart">Analytics</ds-nav-item>
+          <ds-nav-item href="#" icon="calendar">Calendar</ds-nav-item>
+        </ds-nav-group>
+        <ds-nav-group label="Settings">
+          <ds-nav-item href="#" icon="sliders">General</ds-nav-item>
+          <ds-nav-item href="components.html" icon="grid">Component gallery</ds-nav-item>
+        </ds-nav-group>
+        <div slot="footer" class="user">
+          <ds-avatar name="Vini Ianoni" size="sm" status="online" decorative></ds-avatar>
+          <div>Vini Ianoni<small>vini@acme.design</small></div>
+          <ds-menu placement="top-end" label="Account">
+            <ds-icon-button slot="trigger" variant="ghost" size="sm" icon="more-horizontal" label="Account menu"></ds-icon-button>
+            <ds-menu-label>My account</ds-menu-label>
+            <ds-menu-item icon="user" shortcut="Ctrl P">Profile</ds-menu-item>
+            <ds-menu-item icon="sliders" shortcut="Ctrl ,">Settings</ds-menu-item>
+            <ds-menu-item icon="plus" disabled>New team</ds-menu-item>
+            <ds-divider decorative></ds-divider>
+            <ds-menu-item icon="trash" tone="destructive">Delete workspace</ds-menu-item>
+          </ds-menu>
+        </div>
+      </ds-sidebar>
+
+      <ds-header slot="header">
+        <a slot="nav" href="#" aria-current="page">Overview</a>
+        <a slot="nav" href="#">Projects</a>
+        <a slot="nav" href="#">Team</a>
+        <a slot="nav" href="#">Reports</a>
+        <ds-search slot="actions" style="width: 240px"></ds-search>
+        <ds-tooltip slot="actions" content="Notifications">
+          <ds-icon-button variant="ghost" icon="bell" label="Notifications, 3 unread"></ds-icon-button>
+        </ds-tooltip>
+        <ds-avatar slot="actions" name="Vini Ianoni" size="sm"></ds-avatar>
+      </ds-header>
+
+      <ds-breadcrumb slot="page-header">
+        <ds-breadcrumb-item href="#">Acme Inc</ds-breadcrumb-item>
+        <ds-breadcrumb-item href="#">Settings</ds-breadcrumb-item>
+        <ds-breadcrumb-item>Team</ds-breadcrumb-item>
+      </ds-breadcrumb>
+      <div slot="page-header" class="title-row">
+        <div>
+          <h1>Team</h1>
+          <p class="muted">Manage who has access to Acme Inc and what they can do.</p>
+        </div>
+        <div class="row">
+          <ds-button variant="outline" id="export"><ds-icon slot="start" name="download"></ds-icon>Export</ds-button>
+          <ds-button id="invite"><ds-icon slot="start" name="plus"></ds-icon>Invite member</ds-button>
+        </div>
+      </div>
+      <ds-tabs slot="page-header" label="Team sections" value="members">
+        <ds-tab value="members">Members</ds-tab>
+        <ds-tab value="invitations">Invitations</ds-tab>
+        <ds-tab value="roles">Roles</ds-tab>
+        <ds-tab value="audit">Audit log</ds-tab>
+        <ds-tab-panel value="members" hidden></ds-tab-panel>
+        <ds-tab-panel value="invitations" hidden></ds-tab-panel>
+        <ds-tab-panel value="roles" hidden></ds-tab-panel>
+        <ds-tab-panel value="audit" hidden></ds-tab-panel>
+      </ds-tabs>
+
+      <ds-alert tone="info" heading="2 invitations are pending" dismissible static>
+        Invites expire after 7 days. Resend them to give people more time.
+        <ds-link slot="action" href="#">Resend invites</ds-link>
+      </ds-alert>
+
+      <ds-data-table id="members" selectable>
+        <span slot="title">Team members <ds-badge>24</ds-badge></span>
+        <ds-input slot="toolbar" type="search" placeholder="Filter members…" aria-label="Filter members" clearable style="width: 220px"></ds-input>
+        <ds-button slot="toolbar" variant="outline" size="sm"><ds-icon slot="start" name="filter"></ds-icon>Filter</ds-button>
+        <ds-button slot="toolbar" size="sm" id="invite2"><ds-icon slot="start" name="plus"></ds-icon>Invite</ds-button>
+        <div slot="footer" class="row" style="justify-content: space-between; width: 100%">
+          <span>Showing 1–5 of 24 members</span>
+          <ds-pagination total-pages="5" page="1"></ds-pagination>
+        </div>
+      </ds-data-table>
+    </ds-app-shell>
+
+    <ds-dialog id="invite-dialog" heading="Invite a teammate" description="They'll get an email with a link to join Acme Inc.">
+      <form id="invite-form" class="stack" novalidate>
+        <ds-field label="Email" help-text="Use their work email." required>
+          <ds-input name="email" type="email" icon="mail" placeholder="name@company.com" autocomplete="off"></ds-input>
+        </ds-field>
+        <ds-field label="Role">
+          <ds-select name="role" placeholder="Select a role">
+            <option value="admin">Admin</option>
+            <option value="member">Member</option>
+            <option value="viewer">Viewer</option>
+          </ds-select>
+        </ds-field>
+        <ds-checkbox name="welcome" checked>Send a welcome email</ds-checkbox>
+      </form>
+      <ds-button slot="footer" variant="outline" id="cancel">Cancel</ds-button>
+      <ds-button slot="footer" id="send">Send invite</ds-button>
+    </ds-dialog>
+  </body>
+</html>

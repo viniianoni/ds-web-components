@@ -9,6 +9,14 @@ design system ("Foundations" + Atomic Design library). They work in any framewor
 - **Accessible by default**: native elements inside shadow DOM, form-associated controls, WCAG 2.2 AA checked with axe in CI
 - **LLM-friendly**: `custom-elements.json`, a generated [API reference](docs/COMPONENTS.md) and an [agent guide](AGENTS.md)
 
+## Live demo
+
+- **Team page** (the Figma page rebuilt from components): https://viniianoni.github.io/ds-web-components/
+- **Component gallery**: https://viniianoni.github.io/ds-web-components/components.html
+
+Use the "Theme levers" panel (bottom right) to switch mode, brand, shape and density. The site is deployed by
+`.github/workflows/pages.yml` on every push to `main`.
+
 ## Quick start
 
 ```bash

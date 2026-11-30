@@ -71,7 +71,8 @@ for (const { c, attr, def } of controls) {
   out += `\n/* ${c.name} */\n`;
   themes[attr.replace('data-', '')] = c.modes.map(slug);
   c.modes.forEach((mode, i) => {
-    const sel = `${mode === def ? ':root, ' : ''}[${attr}="${slug(mode)}"]`;
+    // :where(:root) has zero specificity, so an explicit [data-*] mode always overrides the default.
+    const sel = `${mode === def ? ':where(:root), ' : ''}[${attr}="${slug(mode)}"]`;
     out += block(sel, c.vars.map((v) => `--${v[2]}: ${value(byName.get(v[0]), v[3][i])};`));
   });
 }
@@ -111,7 +112,7 @@ out += block(scope, [...semDecls, ...typeDecls, ...fxDecls]);
 
 // 6. Light / dark switch
 out += `\n/* Light / Dark */\n`;
-out += block(':root, [data-theme="light"]', ['color-scheme: light;']);
+out += block(':where(:root), [data-theme="light"]', ['color-scheme: light;']);
 out += block('[data-theme="dark"]', ['color-scheme: dark;']);
 out += block('[data-theme="system"]', ['color-scheme: light dark;']);
 

@@ -33,9 +33,9 @@ describe('generated tokens.css', () => {
   });
 
   it('defaults to Light · Neutral · Default · Default', () => {
-    expect(css).toContain(':root, [data-brand="neutral"]');
-    expect(css).toContain(':root, [data-shape="default"]');
-    expect(css).toContain(':root, [data-density="default"]');
+    expect(css).toContain(':where(:root), [data-brand="neutral"]');
+    expect(css).toContain(':where(:root), [data-shape="default"]');
+    expect(css).toContain(':where(:root), [data-density="default"]');
   });
 
   it('emits text styles and the focus ring', () => {

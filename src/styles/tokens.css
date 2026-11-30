@@ -231,7 +231,7 @@
 }
 
 /* 03 Theme Controls — Brand */
-:root, [data-brand="neutral"] {
+:where(:root), [data-brand="neutral"] {
   --brand-neutral-50: var(--color-zinc-50);
   --brand-accent-50: var(--color-zinc-50);
   --brand-neutral-100: var(--color-zinc-100);
@@ -437,7 +437,7 @@
   --shape-radius-badge: var(--radius-2);
   --shape-radius-check: var(--radius-0);
 }
-:root, [data-shape="default"] {
+:where(:root), [data-shape="default"] {
   --shape-radius-xs: var(--radius-2);
   --shape-radius-sm: var(--radius-4);
   --shape-radius-md: var(--radius-6);
@@ -494,7 +494,7 @@
   --density-row-height: var(--space-8);
   --density-section-gap: var(--space-6);
 }
-:root, [data-density="default"] {
+:where(:root), [data-density="default"] {
   --density-control-height-sm: var(--space-8);
   --density-control-height-md: var(--space-9);
   --density-control-height-lg: var(--space-11);
@@ -649,7 +649,7 @@
 }
 
 /* Light / Dark */
-:root, [data-theme="light"] {
+:where(:root), [data-theme="light"] {
   color-scheme: light;
 }
 [data-theme="dark"] {

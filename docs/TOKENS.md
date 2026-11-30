@@ -19,10 +19,10 @@
 
 ```css
 :root { --color-zinc-50: #fafafc; … }                         /* primitives */
-:root, [data-brand="neutral"] { --brand-neutral-50: var(--color-zinc-50); … }
+:where(:root), [data-brand="neutral"] { --brand-neutral-50: var(--color-zinc-50); … }
 [data-brand="violet"] { --brand-neutral-50: var(--color-mauve-50); … }
-:root, [data-shape="default"] { --shape-radius-control: var(--radius-6); … }
-:root, [data-density="default"] { --density-control-height-md: var(--space-9); … }
+:where(:root), [data-shape="default"] { --shape-radius-control: var(--radius-6); … }
+:where(:root), [data-density="default"] { --density-control-height-md: var(--space-9); … }
 
 /* Semantic tokens, re-declared on every theming scope */
 :root, [data-theme], [data-brand], [data-shape], [data-density] {
@@ -39,6 +39,8 @@
   `data-theme` works.
 - **Brand, shape and density** are re-declared on each scope element, so nested scopes recompute their semantics.
 - `data-theme="system"` follows the OS (`color-scheme: light dark`).
+- Default modes use `:where(:root)` (zero specificity), so an explicit `data-*` value on `<html>` always wins,
+  including modes declared before the default (Sharp, Compact).
 
 ## Updating tokens from Figma
 
